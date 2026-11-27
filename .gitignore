@@ -1,0 +1,8 @@
+tests/*.exe
+tests/*.pdb
+build/
+work/
+obj/
+bin/
+*.user
+.vs/

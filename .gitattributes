@@ -1,0 +1,8 @@
+*.zip binary
+*.pdf binary
+*.exe binary
+*.png binary
+*.cs text
+*.xaml text
+*.ps1 text
+*.md text

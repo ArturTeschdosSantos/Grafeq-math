@@ -1,0 +1,154 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Grafeq Math" Width="1340" Height="900" MinWidth="440" MinHeight="430"
+        WindowStartupLocation="CenterScreen" Background="#F5F6FA" FontFamily="Segoe UI"
+        FontSize="14" Foreground="#182238" UseLayoutRounding="True">
+  <Window.Resources>
+    <SolidColorBrush x:Key="Primary" Color="#4F46E5"/>
+    <SolidColorBrush x:Key="Ink" Color="#182238"/>
+    <SolidColorBrush x:Key="MutedInk" Color="#536078"/>
+    <SolidColorBrush x:Key="Line" Color="#D9DFEA"/>
+    <Style TargetType="Button">
+      <Setter Property="MinHeight" Value="38"/>
+      <Setter Property="Padding" Value="14,7"/>
+      <Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#D9DFEA"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Foreground" Value="#27334B"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="Button">
+          <Border x:Name="Chrome" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.82"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="Chrome" Property="Opacity" Value="0.65"/></Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Chrome" Property="BorderBrush" Value="#161049"/><Setter TargetName="Chrome" Property="BorderThickness" Value="2"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Chrome" Property="Opacity" Value="0.42"/></Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background" Value="{StaticResource Primary}"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderBrush" Value="{StaticResource Primary}"/><Setter Property="FontWeight" Value="SemiBold"/>
+    </Style>
+    <Style TargetType="TextBox">
+      <Setter Property="MinHeight" Value="38"/><Setter Property="Padding" Value="9,7"/>
+      <Setter Property="BorderBrush" Value="#ADB8CB"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Background" Value="White"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Style.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="BorderBrush" Value="#4F46E5"/><Setter Property="BorderThickness" Value="2"/></Trigger></Style.Triggers>
+    </Style>
+    <Style TargetType="ComboBox"><Setter Property="MinHeight" Value="38"/><Setter Property="Padding" Value="9,6"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
+    <Style x:Key="SectionLabel" TargetType="TextBlock"><Setter Property="FontSize" Value="11"/><Setter Property="FontWeight" Value="Bold"/><Setter Property="Foreground" Value="#536078"/><Setter Property="Margin" Value="0,0,0,9"/></Style>
+    <Style TargetType="ListBoxItem">
+      <Setter Property="Padding" Value="0"/><Setter Property="Margin" Value="0,0,0,5"/><Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem">
+        <Border x:Name="ItemBorder" Background="Transparent" Padding="10,9" CornerRadius="7" BorderThickness="1" BorderBrush="Transparent"><ContentPresenter/></Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsSelected" Value="True"><Setter TargetName="ItemBorder" Property="Background" Value="#EEEDFF"/><Setter TargetName="ItemBorder" Property="BorderBrush" Value="#C2BFFA"/></Trigger>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ItemBorder" Property="BorderBrush" Value="#A9B1CA"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="ItemBorder" Property="BorderBrush" Value="#4F46E5"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="34"/></Grid.RowDefinitions>
+    <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1">
+      <Grid x:Name="TopBar" Margin="20,10,16,10">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+          <Border Width="40" Height="40" CornerRadius="11" Background="#4F46E5" Margin="0,0,12,0">
+            <Canvas Width="28" Height="28"><Ellipse Width="20" Height="20" Stroke="White" StrokeThickness="1.8" Canvas.Left="4" Canvas.Top="4"/><Path Data="M 2,24 L 26,4" Stroke="White" StrokeThickness="1.8"/></Canvas>
+          </Border>
+          <TextBlock Text="Grafeq Math" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+        </StackPanel>
+        <WrapPanel x:Name="FileTools" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+          <Button x:Name="NewProjectButton" Content="Novo" ToolTip="Novo projeto  Ctrl+N"/>
+          <Button x:Name="OpenButton" Content="Abrir" ToolTip="Abrir projeto  Ctrl+O"/>
+          <Button x:Name="SaveButton" Content="Salvar projeto" ToolTip="Salvar projeto  Ctrl+S"/>
+          <Button x:Name="ExportButton" Content="Exportar PNG" ToolTip="Exportar o gráfico como imagem"/>
+          <Button x:Name="PrintButton" Content="Imprimir" ToolTip="Imprimir o gráfico  Ctrl+P"/>
+          <Button x:Name="HelpButton" Content="Ajuda" ToolTip="Fórmulas e atalhos  F1" Margin="0"/>
+        </WrapPanel>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+      <Grid.ColumnDefinitions><ColumnDefinition x:Name="SidebarColumn" Width="352" MinWidth="296" MaxWidth="470"/><ColumnDefinition x:Name="DividerColumn" Width="5"/><ColumnDefinition x:Name="PlotColumn" Width="*" MinWidth="300"/></Grid.ColumnDefinitions>
+      <StackPanel x:Name="CompactTabs" Orientation="Horizontal" Grid.ColumnSpan="3" Margin="12,8" Visibility="Collapsed">
+        <RadioButton x:Name="ShowGraphTab" Content="Gráfico" IsChecked="True" GroupName="CompactView" Padding="8,4" Margin="0,0,14,0"/>
+        <RadioButton x:Name="ShowEditorTab" Content="Peças e condições" GroupName="CompactView" Padding="8,4"/>
+      </StackPanel>
+      <Border x:Name="EditorPane" Grid.Row="1" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,0,1,0">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="20,22,18,24">
+            <DockPanel Margin="0,0,0,15"><TextBlock Text="Peças do desenho" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/><TextBlock x:Name="PieceCount" Text="1" Foreground="#536078" Margin="10,0,0,0" VerticalAlignment="Center"/></DockPanel>
+            <TextBlock Text="Comece com um exemplo" Foreground="{StaticResource MutedInk}" Margin="0,0,0,7" FontSize="12"/>
+            <Grid Margin="0,0,0,15"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <ComboBox x:Name="ExamplePicker" AutomationProperties.Name="Exemplo de geometria"/>
+              <Button x:Name="LoadExampleButton" Grid.Column="1" Content="Usar" Margin="7,0,0,0" Padding="11,6"/>
+            </Grid>
+            <ListBox x:Name="PieceList" BorderThickness="0" Background="White" MaxHeight="138" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Peças do desenho"/>
+            <Button x:Name="AddPieceButton" Content="+  Nova peça" Style="{StaticResource PrimaryButton}" Margin="0,8,0,17"/>
+            <Border Height="1" Background="{StaticResource Line}" Margin="0,0,0,15"/>
+            <TextBlock Text="EDITAR PEÇA" Style="{StaticResource SectionLabel}"/>
+            <DockPanel Margin="0,0,0,8"><TextBlock Text="Condições" FontWeight="SemiBold"/><CheckBox x:Name="VisibleCheck" Content="Mostrar peça" IsChecked="True" HorizontalAlignment="Right" Margin="20,0,0,0"/></DockPanel>
+            <TextBlock Text="A peça aparece onde todas as condições são verdadeiras." TextWrapping="Wrap" FontSize="12" Foreground="{StaticResource MutedInk}" Margin="0,0,0,11"/>
+            <StackPanel x:Name="ConditionsPanel"/>
+            <TextBlock x:Name="FormulaError" TextWrapping="Wrap" Foreground="#B42332" FontSize="12" Margin="0,3,0,8" AutomationProperties.LiveSetting="Polite"/>
+            <Button x:Name="AddConditionButton" Content="+  Adicionar condição" Margin="0,0,0,12"/>
+            <TextBlock Text="INSERIR NA FÓRMULA" Style="{StaticResource SectionLabel}"/>
+            <WrapPanel x:Name="SymbolBar" Margin="0,0,0,11"/>
+            <TextBlock Text="Use ^, ponto decimal e * para multiplicar. Enter aplica; Tab navega." TextWrapping="Wrap" Foreground="{StaticResource MutedInk}" FontSize="12" Margin="0,0,0,16"/>
+            <Expander Header="Nome, cor e ordem" FontSize="13" Padding="0" IsExpanded="False">
+              <StackPanel Margin="0,13,0,0">
+                <TextBlock Text="Nome da peça" Margin="0,0,0,6" FontSize="12"/>
+                <TextBox x:Name="PieceNameBox" AutomationProperties.Name="Nome da peça" MaxLength="70" Margin="0,0,0,13"/>
+                <TextBlock Text="Cor da peça" FontSize="12" Margin="0,0,0,7"/>
+                <WrapPanel x:Name="ColorPalette" Margin="0,0,0,10"/>
+                <TextBlock Text="Ordem de sobreposição" FontSize="12" Margin="0,0,0,7"/>
+                <Grid Margin="0,0,0,13"><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+                  <Button x:Name="MoveUpButton" Content="Para trás" Padding="10,5" MinHeight="34" FontSize="12" ToolTip="Mover a peça para trás no desenho"/>
+                  <Button x:Name="MoveDownButton" Grid.Column="1" Content="Para a frente" Margin="0" Padding="10,5" MinHeight="34" FontSize="12" ToolTip="Mover a peça para a frente no desenho"/>
+                </Grid>
+                <Button x:Name="RemovePieceButton" Content="Remover peça" Foreground="#B42332" BorderBrush="#E6B6BC" Margin="0"/>
+              </StackPanel>
+            </Expander>
+          </StackPanel>
+        </ScrollViewer>
+      </Border>
+      <GridSplitter x:Name="Divider" Grid.Row="1" Grid.Column="1" Width="5" HorizontalAlignment="Stretch" Background="#F0F2F7" ResizeDirection="Columns"/>
+      <Grid x:Name="PlotPane" Grid.Row="1" Grid.Column="2" Margin="22,20,22,16">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid Margin="0,0,0,15"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock x:Name="ProjectTitle" Text="Explorando a circunferência" FontSize="23" FontWeight="SemiBold"/><TextBlock x:Name="ProjectSubtitle" Text="Altere uma fórmula e observe o que muda." FontSize="12" Foreground="{StaticResource MutedInk}" Margin="0,5,0,0"/></StackPanel>
+        </Grid>
+        <WrapPanel Grid.Row="1" Margin="0,0,0,12">
+          <Button x:Name="ZoomInButton" Content="+" Width="40" Padding="0" FontSize="21" AutomationProperties.Name="Aproximar gráfico" ToolTip="Aproximar  +"/>
+          <Button x:Name="ZoomOutButton" Content="−" Width="40" Padding="0" FontSize="21" AutomationProperties.Name="Afastar gráfico" ToolTip="Afastar  -"/>
+          <Button x:Name="FitButton" Content="Ajustar figura" ToolTip="Enquadrar as peças visíveis  Home"/>
+          <Button x:Name="CenterButton" Content="Origem" ToolTip="Centralizar na origem e restaurar escala"/>
+          <CheckBox x:Name="GridCheck" Content="Grade" IsChecked="True" VerticalAlignment="Center" Margin="2,0,14,0"/>
+          <CheckBox x:Name="AxesCheck" Content="Eixos" IsChecked="True" VerticalAlignment="Center" Margin="0,0,14,0"/>
+          <CheckBox x:Name="BlendCheck" Content="Misturar cores" VerticalAlignment="Center" Margin="0,0,0,0"/>
+        </WrapPanel>
+        <Border Grid.Row="2" Background="White" BorderBrush="#CFD6E3" BorderThickness="1" CornerRadius="10" ClipToBounds="True">
+          <Grid x:Name="GraphHost" Background="White"/>
+        </Border>
+        <Grid Grid.Row="3" Margin="0,11,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Text="Arraste para mover  ·  Role para ampliar  ·  Escala igual nos dois eixos" Foreground="{StaticResource MutedInk}" FontSize="11" TextWrapping="Wrap"/>
+          <TextBlock x:Name="CoordinatesLabel" Grid.Column="1" Text="x  0.00     y  0.00" FontFamily="Consolas" Foreground="#536078" FontSize="12" Margin="10,0,0,0"/>
+        </Grid>
+      </Grid>
+    </Grid>
+    <Border Grid.Row="2" Background="White" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0">
+      <DockPanel Margin="20,0,20,0" VerticalAlignment="Center">
+        <TextBlock x:Name="StatusText" Text="Pronto para explorar" FontSize="12" Foreground="#536078" AutomationProperties.LiveSetting="Polite"/>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>
